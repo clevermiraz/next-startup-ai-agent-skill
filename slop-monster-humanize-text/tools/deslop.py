@@ -32,6 +32,8 @@ VOCAB = [
     # second tier: fine once in a long page, damning in every section
     'pivotal', 'foster', 'showcase', 'compelling', 'intuitive', 'world-class',
     'best-in-class',
+    # Wikipedia WP:AIVOCAB, words measured as overused since 2023 (GPT-4 through GPT-6)
+    'underscore', 'intricate', 'interplay', 'vibrant', 'garner', 'bolster', 'multifaceted',
 ]
 
 # Words with an ordinary literal sense — "we craft furniture", "harness the
@@ -42,6 +44,9 @@ VOCAB_EXACT = [
     'navigate the', 'in the world of', "in today's", 'ever-evolving', 'fast-paced',
     'look no further', 'dive in', "let's dive", 'deep dive', 'embark',
     'unlock the power', 'buckle up', 'the secret sauce', 'level up',
+    # Wikipedia WP:AILEGACY / WP:SUPERFICIAL stock phrases
+    'indelible mark', 'deeply rooted', 'evolving landscape', 'focal point', 'valuable insights',
+    'rich tapestry', 'enduring legacy',
 ]
 
 
@@ -97,6 +102,44 @@ PHRASES = [
                                                    "throat-clearing opener"),
     (r"\bready to get started\b|\blet'?s get started\b", "boilerplate CTA"),
     (r"\bthe (result|answer|catch|kicker|upshot)\?\s", "self-answering question"),
+    # ── from Wikipedia's "Signs of AI writing" (WP:AISIGNS) ──
+    # Not X but Y, the bare form: "It's not a mirror, it's a portal." One sentence only:
+    # "It's not ready. It is due in May." is two plain facts, not the move.
+    (r"\b(?:it|this|that)(?:'s not| is not| isn't) [^.!?]{1,60}?[,;—]\s*(?:it|this|that)(?:'s| is)\b",
+                                                   "the 'it's not X, it's Y' construction"),
+    (r"\bno [^,.!?]{1,30}, no [^,.!?]{1,30}[,.—-]\s*just\b", "the 'no X, no Y, just Z' construction"),
+    # Copula avoidance (WP:AINOCOPULA): "serves as a", "boasts a" where "is"/"has" would do.
+    (r"\b(?:serves|stands|functions|operates) as (?:a|an|the)\b|\bboasts (?:a|an|the|over)\b",
+                                                   "avoids plain 'is'/'has' ('serves as', 'boasts')"),
+    # Puffed-up significance (WP:AILEGACY).
+    (r"\b(?:pivotal|crucial|vital|significant) (?:role|moment|turning point)\b"
+     r"|\bmark(?:s|ed|ing)? a (?:pivotal|significant|new|major) \w+"
+     r"|\breflects? (?:a |the )?broader\b|\bsetting the stage for\b"
+     r"|\b(?:is|stands as|serves as) a (?:testament|reminder)\b",
+                                                   "puffed-up significance ('a pivotal moment')"),
+    # Trailing -ing clause that tacks on meaning (WP:SUPERFICIAL).
+    (r",\s+(?:highlighting|underscoring|emphasi[sz]ing|showcasing|reflecting|symboli[sz]ing"
+     r"|fostering|cementing|solidifying|contributing to)\s+(?:the|its|their|a|an|how)\b",
+                                                   "trailing '-ing' significance clause"),
+    # Weasel attribution (WP:AIWEASEL).
+    (r"\b(?:experts|observers|critics|industry reports|studies|research|many people)"
+     r" (?:say|says|argue|suggest|suggests|show|shows|agree|have noted|note)\b",
+                                                   "vague attribution ('experts say')"),
+    # Formulaic closing (WP:FACESCHALLENGES).
+    (r"\bdespite (?:these|its|their|the) [^.!?]{0,40}challenges\b|\bfaces? (?:several|numerous|many) challenges\b",
+                                                   "'despite its challenges' closing formula"),
+    # Source-availability disclaimers (WP:AIDISCLAIMER, mid-2026 models).
+    (r"\bbased on (?:the )?available information\b|\bwhile specific details are (?:limited|scarce)\b"
+     r"|\bnot widely (?:documented|available|disclosed|reported)\b",
+                                                   "hedging disclaimer about sources"),
+    # Chat residue pasted into copy (WP:COLLABCOMM, knowledge-cutoff notes).
+    (r"\bi hope this helps\b|\b(?:certainly|absolutely|of course|great question)!"
+     r"|\byou'?re absolutely right\b|\bis there anything else\b|\bfeel free to (?:ask|reach out)\b"
+     r"|\bas an ai\b|\bas of my (?:last )?(?:knowledge cutoff|training|update)\b",
+                                                   "chatbot residue ('I hope this helps')"),
+    # Unfilled template blanks (WP:AIPLACEHOLDER). The skill's own "[needs number]" stays clean.
+    (r"\[(?:insert|your|add|describe|company|product|name|date|article title)\b[^\]]{0,80}\]",
+                                                   "unfilled placeholder ('[Insert …]')"),
 ]
 
 # Invented social proof. Deliberately broad: this is the one mistake with no

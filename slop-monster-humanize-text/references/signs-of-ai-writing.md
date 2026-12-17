@@ -81,6 +81,83 @@ penalty. Check dates and specifications too, even when no rule flags them.
 
 ---
 
+## 6 · From Wikipedia's *Signs of AI writing* (WP:AISIGNS)
+
+Distilled from the [WikiProject AI Cleanup field guide](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+(read December 2026). Wikipedia-only items (citation markup, edit summaries, AfC drafts) are
+left out. The root cause behind most of them: a model regresses to the mean, so a rare, specific
+fact ("invented the first train-coupling device") becomes a generic, important-sounding one
+("a revolutionary titan of industry"). The fix is almost always the specific fact.
+
+### Content patterns
+
+| Pattern | Words to watch | Fix |
+|---|---|---|
+| Puffed-up significance and legacy | `stands/serves as`, `a testament/reminder`, `pivotal/crucial/vital role/moment`, `marking a shift`, `reflects broader`, `setting the stage for`, `evolving landscape`, `indelible mark`, `deeply rooted` | State what happened. Cut the sentence about what it "represents". |
+| Superficial `-ing` analysis tacked on | `, highlighting…`, `, underscoring…`, `, ensuring…`, `, reflecting…`, `, fostering…`, `, contributing to…`, `valuable insights`, `align/resonate with` | Delete the clause, or replace it with a sourced consequence. |
+| Vague link instead of a relation | `connected to`, `associated with`, `in connection with` | Say the relation: "was CEO of", "taught at". |
+| Weasel attribution, inflated sources | `experts argue`, `observers note`, `industry reports`, `several sources` (when there is one), `such as` before a full list | Name the source, or drop the claim. One source is one source. |
+| Formulaic challenges/outlook ending | `Despite its…, X faces several challenges`, `Despite these challenges`, `Future outlook` | End on the last real fact. Mention a challenge only if it is specific and sourced. |
+| Source-availability disclaimers (mid-2026+ models) | `based on available information`, `while specific details are limited`, `not widely documented`, `should be treated as… rather than…`, `does not by itself establish` | If a fact is missing, leave it out or mark `[needs source]`. Do not narrate the gap. |
+
+### Language patterns
+
+- **AI vocabulary changes by model year.** 2023–mid-2024: `additionally` (sentence-initial),
+  `boasts`, `bolstered`, `crucial`, `delve`, `enduring`, `garner`, `intricate`, `interplay`,
+  `key`, `landscape`, `meticulously`, `pivotal`, `underscore`, `tapestry`, `testament`,
+  `valuable`, `vibrant`. Mid-2024–2025: `align with`, `enhance`, `fostering`, `highlighting`,
+  `showcasing`. 2025–2026: `emphasizing`, `enhance`, `highlighting`, `showcasing`. Mid-2026 on:
+  `challenge`, `clearer`, `dependable`, `echoed`, `foster`, `leverage`, `matters`,
+  `multifaceted`, `practical`, `prioritize`, `quietly`, `steady`, `universally`, with very
+  even 8–20-word sentences and few dashes. Density is the sign, not a single use; a synonym of
+  a listed word is *not* a sign.
+- **Avoiding plain `is`/`has`.** `serves as`, `stands as`, `functions as`, `represents`,
+  `boasts`, `features`, `offers`, `refers to`. Write "is" and "has".
+- **Negative parallelism.** `not just X, but also Y`, `it's not X, it's Y`, `no X, no Y,
+  just Z`, and the reversed `Y rather than X`. Keep one only when a reader really holds the
+  wrong idea being corrected.
+- **Rule of three.** Adjective triplets and three-phrase lists, used to make thin analysis
+  look complete. Use the real number of items.
+- **Elegant variation (older models).** A different synonym for the same thing every
+  sentence ("the singer… the artist… the vocalist"). Repeat the plain noun.
+
+### Style and formatting
+
+- Title Case Headings instead of sentence case.
+- Bold scattered through prose; `**asterisks**` left in plain text.
+- "Inline-header" bullets: `- **Label:** sentence` for content that should be a paragraph.
+- Emoji at the start of headings or list items.
+- A level-1 heading repeating the title, or several level-1 headings.
+- Curly quotes in a codebase or document that otherwise uses straight ones.
+- Em-dash overuse (strong 2022–2026). Newer models avoid dashes entirely and write uniform
+  comma-and-period sentences, so "no dashes at all" is not proof of a human either.
+
+### Chat residue pasted into the copy
+
+`I hope this helps`, `Certainly!`, `Of course!`, `You're absolutely right!`, `Here is a…`,
+`Would you like…`, `Let me know if…`, `is there anything else`, `As of my last knowledge
+cutoff`, `As an AI`, unfilled blanks such as `[Insert company name]` or `[Describe the
+section]`, and placeholder dates or URLs. Delete all of it; ask the author for the blanks.
+
+### Keep these: signs of human writing
+
+Wikipedia found these *more* common in human text, so do not edit them away:
+
+- plain `is` / `has` / `there is` sentences;
+- plain verbs: `wrote` not `authored`, `used` not `utilized`, `moved` not `relocated`,
+  `tried` not `attempted`, `died` not `passed away`;
+- definite claims, when true: `the only`, `the first`, `one of the best`;
+- ordinary qualifiers: `very`, `perhaps`, `tends to`;
+- small wordy habits: `in order to`, `as a result of`, `the fact that`.
+
+### Weak signs: do not "fix" for these alone
+
+Perfect grammar, mixed casual and formal register, bland prose, formal or academic wording in
+general, a single transition word, missing citations. Judge the specific patterns above, never
+the overall "feel".
+
+---
+
 ## Review the complete draft
 
 Use [principles.md](principles.md) to check the audience and purpose, the opening,

@@ -59,6 +59,28 @@ for bad in ("It's not just a tool, it's a platform.",
             'Ready to get started?'):
     check('construction caught', 'phrases' in groups(bad), bad)
 
+# ── Wikipedia "Signs of AI writing" rules: caught, and their plain twins stay clean ──
+for bad in ("It's not a mirror, it's a portal.",
+            'No setup, no config, just results.',
+            'The gallery serves as the exhibition space for the school.',
+            'The hotel boasts a rooftop pool.',
+            'It was founded in 1989, marking a pivotal moment for the region.',
+            'The town grew quickly, highlighting the importance of the railway.',
+            'Experts say the approach works.',
+            'Despite its success, the company faces several challenges.',
+            'Based on available information, the firm was founded in Leeds.',
+            'I hope this helps! Let me know.',
+            'As of my last knowledge cutoff, the law applies.',
+            'We have built [Insert product name] for small teams.'):
+    check('wiki sign caught', 'phrases' in groups(bad), bad)
+for ok in ("It's not ready. It is due in May.",
+           'The gallery is the exhibition space for the school.',
+           'The hotel has a rooftop pool.',
+           'The town grew quickly after the railway opened in 1871.',
+           'Two studies from 2024 measured the effect.',
+           'Add the total here: [needs number].'):
+    check('wiki plain twin clean', 'phrases' not in groups(ok), ok)
+
 check('plain "whether you are" is clean',
       'phrases' not in groups('Check whether you are on the latest version.'))
 
